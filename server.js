@@ -1,0 +1,35 @@
+const express = require("express");
+const sqlite3 = require("sqlite3").verbose();
+const app = express();
+const PORT = 3000;
+
+//MIDDLEWARE PARA JSON
+app.use(express.json());
+
+//cria ou abrir o banco
+const db = new sqlite3.Database("./database.db");
+
+//CRIA A TABELA (SE NÃO EXISTIR)
+
+db.run(`CREATE TABLE IF NOT EXISTS notas (
+    id INTERGER PRIMARY KEY AUTOINCREMENT, 
+    titulo TEXT,
+    conteudo TEXT
+    )`);
+
+
+app.post('/notas',(req,res) => {
+    const {titulo, conteudo} = req.body;
+db.run(
+    "Insert INTO notas (titulo, conteudo) Values (?, ?)",
+    [titulo, conteudo],
+    function (err){
+        if (err) return res.status(500).json({error: err.message});
+        res.json({id:this.lastID, titulo, conteudo})
+    }
+);
+})
+//inicia o servidor
+app.listen(PORT, () => {
+    console.log(`Servidor rodando em https://localhost:${PORT}`)
+})
