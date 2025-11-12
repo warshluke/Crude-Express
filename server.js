@@ -12,10 +12,24 @@ const db = new sqlite3.Database("./database.db");
 //CRIA A TABELA (SE NÃO EXISTIR)
 
 db.run(`CREATE TABLE IF NOT EXISTS notas (
-    id INTERGER PRIMARY KEY AUTOINCREMENT, 
+    id INTEGER PRIMARY KEY AUTOINCREMENT, 
     titulo TEXT,
     conteudo TEXT
     )`);
+
+//rota principal
+app.get("/",(req,res) => {
+    res.json({
+        message: "Crud Node JS",
+        rotas:{
+            listar_todas: "/notas",
+            criar_nota: "POST /notas",
+            buscar_por_id: "/notas/:id",
+            atualizar: "PUT /notas/:id",
+            deletar: "Delete /notas:id"
+        }}
+    );
+})
 
 
 app.post('/notas',(req,res) => {
@@ -29,7 +43,8 @@ db.run(
     }
 );
 })
+
 //inicia o servidor
 app.listen(PORT, () => {
-    console.log(`Servidor rodando em https://localhost:${PORT}`)
+    console.log(`Servidor rodando em http://localhost:${PORT}`)
 })
